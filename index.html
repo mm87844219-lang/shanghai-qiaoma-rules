@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e91">
+<title>敲麻 22门飞 · 上海敲麻规则</title>
+<style>
+
+:root {
+  color-scheme: light;
+  --cloud-950: #12336c;
+  --cloud-900: #164ba2;
+  --cloud-800: #0867d9;
+  --cloud-700: #147df1;
+  --cloud-500: #49a6ff;
+  --cloud-100: #eaf3ff;
+  --cloud-050: #f5f9ff;
+  --ink: #1d3150;
+  --body: #4d6380;
+  --muted: #7c8fa9;
+  --line: #e1eaf5;
+  --paper: #ffffff;
+  --canvas: #f4f8fd;
+  --orange: #e38b23;
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--canvas); line-height: 1.68; }
+.shell { width: min(1200px, calc(100% - 44px)); margin: 0 auto; }
+.sitebar { height: 62px; background: #fff; border-bottom: 1px solid #eaf0f8; }
+.sitebar-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--cloud-950); font-size: 16px; font-weight: 800; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #fff; background: linear-gradient(135deg, var(--cloud-800), var(--cloud-500)); font-size: 16px; }
+.brand-caption { padding-left: 11px; border-left: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 500; }
+.sitebar-note { color: var(--muted); font-size: 12px; }
+.hero-wrap { padding: 16px 0 0; margin-bottom: 20px; background: #eef5ff; }
+.hero { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 34px; min-height: 270px; overflow: hidden; border-radius: 22px; padding: clamp(30px, 5vw, 62px); color: #fff; background: linear-gradient(112deg, #164aa4 0%, #096cda 56%, #36a4f2 100%); box-shadow: 0 18px 42px rgba(20, 94, 183, .16); }
+.hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border: 1px solid rgba(255,255,255,.17); border-radius: 50%; pointer-events: none; }
+.hero::before { width: 540px; height: 540px; right: 12%; top: -365px; box-shadow: 0 0 0 38px rgba(255,255,255,.035), 0 0 0 88px rgba(255,255,255,.03); }
+.hero::after { width: 300px; height: 300px; right: 31%; bottom: -245px; }
+.hero-copy { position: relative; z-index: 1; }
+.hero-kicker { display: flex; align-items: center; gap: 9px; margin: 0 0 13px; color: #d6e8ff; font-size: 13px; letter-spacing: .04em; }
+.hero-kicker::before { content: ""; width: 23px; height: 2px; border-radius: 2px; background: #9dcaff; }
+h1 { margin: 0; color: #fff; font-size: clamp(42px, 6vw, 68px); line-height: 1.08; letter-spacing: -.045em; font-weight: 850; }
+h1 span { color: #b9d9ff; }
+.hero-desc { margin: 15px 0 0; color: #e2efff; font-size: 17px; }
+.hero-side { display: flex; flex: 0 0 auto; align-items: center; gap: 22px; }
+.hero-character { display: block; width: clamp(130px, 15vw, 184px); height: clamp(138px, 16vw, 196px); flex: 0 0 auto; object-fit: contain; }
+.cap { min-width: 150px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,.38); }
+.cap-label { display: block; color: #d5e7ff; font-size: 13px; }
+.cap-value { display: block; margin-top: 2px; font-size: clamp(32px, 3.5vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+main { padding: 0 0 56px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 1000px; margin: 0 auto; }
+.column { display: grid; gap: 18px; min-width: 0; }
+.panel { min-width: 0; padding: clamp(22px, 3vw, 34px); border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 8px 26px rgba(24, 67, 123, .055); }
+.panel-head { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 12px; margin: 0 0 20px; }
+.mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: #fff; background: linear-gradient(145deg, var(--cloud-800), #4b9bfa); font-size: 18px; font-weight: 800; box-shadow: 0 5px 12px rgba(16, 103, 217, .15); }
+.panel-head h2 { margin: 0; color: var(--ink); font-size: 23px; line-height: 1.3; letter-spacing: -.025em; }
+.hint { margin-left: 10px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+#fan .hint { color: var(--orange); font-weight: 700; }
+.rule-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 18px; padding: 13px 0; border-top: 1px solid var(--line); }
+.panel-head + .rule-row { border-top: 0; padding-top: 0; }
+.rule-name { align-self: start; width: fit-content; border-radius: 6px; padding: 3px 9px; color: var(--cloud-800); background: var(--cloud-050); font-size: 14px; font-weight: 800; }
+.rule-text { color: var(--body); }
+.rule-text strong { color: var(--ink); }
+.formula { margin-top: 20px; border-radius: 14px; padding: 22px 16px 18px; color: white; text-align: center; background: linear-gradient(110deg, #0c65d2, #1685ed); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+.formula-main { font-size: clamp(21px, 2.6vw, 31px); line-height: 1.35; font-weight: 800; }
+.formula-main sup { font-size: .6em; }
+.formula-sub { margin-top: 5px; color: #d9eaff; font-size: 15px; }
+.formula-sub span { padding: 0 6px; white-space: nowrap; }
+.fan-row { display: grid; grid-template-columns: 66px minmax(0,1fr); gap: 13px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--body); }
+#fan .panel-head + .fan-row { border-top: 0; padding-top: 0; }
+.fan-count { color: var(--cloud-800); font-weight: 800; }
+.fixed-prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+.fixed-prize { display: flex; flex-direction: column; gap: 3px; border: 1px solid #e5effc; border-radius: 12px; padding: 14px 16px; color: var(--ink); background: linear-gradient(135deg, #f4f8ff, #edf5ff); }
+.fixed-prize span { color: var(--body); font-size: 13px; }
+.fixed-prize b { color: var(--cloud-800); font-size: 17px; }
+.example { margin: 15px 0 0; border-left: 3px solid var(--cloud-700); border-radius: 0 10px 10px 0; padding: 12px 15px; color: var(--body); background: #f6f9fe; font-size: 13px; }
+.example strong { color: var(--cloud-800); }
+.fly { display: block; }
+.mult { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 5px; vertical-align: middle; border-radius: 5px; color: white; background: linear-gradient(145deg, var(--cloud-800), #4b9bfa); font-size: 9px; line-height: 1; font-weight: 850; }
+.fly h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; color: var(--ink); font-size: 18px; }
+.fly p { margin: 0; color: var(--body); }
+.fly .exclude { margin-top: 7px; color: var(--muted); font-size: 13px; }
+.door-note { color: var(--orange); font-weight: 400; }
+.fees { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 18px 0; }
+.fee { min-height: 98px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e5effc; border-radius: 12px; padding: 13px; background: #f5f9ff; }
+.fee span { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.fee b { color: var(--cloud-800); font-size: 20px; white-space: nowrap; }
+.games { border-top: 1px solid var(--line); padding-top: 14px; }
+.games h3 { margin: 0 0 7px; color: var(--ink); font-size: 15px; }
+.games p { margin: 6px 0; color: var(--body); font-size: 13px; }
+.money { color: var(--cloud-800); font-weight: 800; }
+.combined-panel { border-top: 4px solid var(--cloud-700); padding-top: 28px; }
+.combo-part + .combo-part, .combo-part + .settlement-details { margin-top: 23px; border-top: 1px solid var(--line); padding-top: 23px; }
+.package-copy { margin: 10px 0 15px; color: var(--body); }
+.thresholds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.threshold { position: relative; min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border: 1px solid #e4eefb; border-radius: 13px; padding: 15px 16px; background: #f4f8ff; }
+.threshold::after { content: ""; position: absolute; right: -18px; bottom: -32px; width: 78px; height: 78px; border: 10px solid rgba(20,125,241,.08); border-radius: 50%; }
+.threshold-label, .threshold-num { position: relative; z-index: 1; }
+.threshold-label { color: var(--body); font-size: 13px; }
+.threshold-num { color: var(--cloud-800); font-size: 34px; line-height: 1; font-weight: 850; }
+.threshold-num small { margin-left: 5px; color: var(--body); font-size: 13px; font-weight: 650; }
+.callout { margin-top: 12px; border: 1px solid #e3eefb; border-radius: 12px; border-left: 3px solid var(--cloud-700); padding: 12px 15px; color: var(--body); background: #f7faff; font-size: 13px; }
+.callout p { margin: 4px 0; }
+.callout strong { color: var(--cloud-800); }
+.flow { display: flex; align-items: center; gap: 10px; margin: 0 0 13px; border: 1px solid #e4eefb; border-radius: 12px; padding: 12px 14px; background: #f5f9ff; }
+.player { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: var(--cloud-800); font-size: 13px; font-weight: 800; }
+.feed { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.feed::after { content: "→"; color: var(--cloud-700); font-size: 19px; font-weight: 800; }
+.flow-rest { margin-left: auto; color: var(--muted); font-size: 12px; }
+.subhead { margin: 17px 0 6px; color: var(--cloud-800); font-size: 14px; font-weight: 800; }
+.cases { margin: 0; padding: 0; list-style: none; }
+.cases li { padding: 8px 0; border-top: 1px solid var(--line); color: var(--body); font-size: 13px; }
+.cases li:first-child { border-top: 0; }
+.cases b { color: var(--cloud-800); }
+.table-intro { margin: 0 0 13px; color: var(--muted); text-align: center; font-size: 12px; }
+.scroll-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; }
+table { width: 100%; min-width: 600px; table-layout: fixed; border-collapse: collapse; text-align: center; font-size: 12px; }
+th, td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 7px; }
+tr:last-child td { border-bottom: 0; }
+th:last-child, td:last-child { border-right: 0; }
+thead th { color: var(--cloud-950); background: #f1f6ff; font-size: 13px; }
+thead th:first-child, tbody td:first-child { color: var(--cloud-800); font-weight: 800; text-align: left; padding-left: 10px; overflow-wrap: anywhere; }
+thead th:nth-child(2), thead th:nth-child(3) { color: var(--cloud-800); }
+.settlement-details summary, .example-details summary { display: flex; align-items: center; gap: 13px; cursor: pointer; list-style: none; }
+.settlement-details summary::-webkit-details-marker, .example-details summary::-webkit-details-marker { display: none; }
+.settlement-title, .details-title { font-size: 23px; font-weight: 800; line-height: 1.3; }
+.expand-label { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.expand-label::before { content: attr(data-closed); }
+.settlement-details[open] .expand-label::before, .example-details[open] .expand-label::before { content: attr(data-open); }
+.chevron { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 10px; color: var(--cloud-800); background: var(--cloud-100); transition: transform .18s ease; }
+.settlement-details[open] .chevron, .example-details[open] .chevron { transform: rotate(180deg); }
+.settlement-body { padding-top: 15px; }
+.example-body { padding-top: 15px; }
+.notice-panel { margin: 0 auto 18px; padding: 0 4px; color: var(--muted); text-align: center; }
+.notice-copy { min-width: 0; }
+.notice-copy h2 { display: none; }
+.notice-copy p { margin: 0; font-size: 13px; }
+footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px; }
+:focus-visible { outline: 3px solid #277ee6; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .shell { width: min(740px, calc(100% - 36px)); }
+  .hero { min-height: 236px; }
+  .hero-character { width: 134px; height: 144px; }
+}
+@media (max-width: 600px) {
+  .shell { width: calc(100% - 28px); }
+  .sitebar { height: 54px; }
+  .brand { gap: 8px; font-size: 14px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .brand-caption { padding-left: 8px; font-size: 11px; }
+  .sitebar-note { font-size: 11px; }
+  .hero-wrap { padding-top: 10px; }
+  .hero { min-height: 0; flex-direction: column; align-items: flex-start; gap: 14px; border-radius: 17px; padding: 25px 20px 20px; }
+  .hero::before { right: -260px; top: -310px; }
+  .hero::after { right: -80px; bottom: -230px; }
+  .hero-kicker { margin-bottom: 9px; font-size: 11px; }
+  .hero-kicker::before { width: 17px; }
+  h1 { font-size: clamp(34px, 10vw, 48px); }
+  .hero-desc { margin-top: 9px; font-size: 13px; }
+  .hero-side { align-self: flex-end; gap: 8px; margin-top: -9px; }
+  .hero-character { width: 96px; height: 104px; }
+  .cap { min-width: 96px; padding-left: 10px; }
+  .cap-label { font-size: 10px; }
+  .cap-value { font-size: 25px; }
+  main { padding-bottom: 34px; }
+  .grid, .column { gap: 13px; }
+  .panel { padding: 19px 16px; border-radius: 15px; }
+  .panel-head { grid-template-columns: 36px minmax(0,1fr); gap: 9px; margin-bottom: 15px; }
+  .mark { width: 36px; height: 36px; border-radius: 10px; font-size: 16px; }
+  .panel-head h2, .settlement-title, .details-title { font-size: 19px; }
+  #fan .hint { margin-left: 7px; font-size: 11px; white-space: normal; }
+  .rule-row { grid-template-columns: 82px minmax(0,1fr); gap: 9px; padding: 10px 0; font-size: 13px; }
+  .rule-name { padding: 2px 6px; font-size: 12px; }
+  .formula { margin-top: 16px; padding: 16px 10px 14px; }
+  .formula-main { font-size: clamp(19px, 5.5vw, 25px); }
+  .formula-sub { font-size: 12px; }
+  .formula-sub span { padding: 0 3px; }
+  .fan-row { grid-template-columns: 50px minmax(0,1fr); gap: 9px; font-size: 13px; }
+  .fixed-prizes { gap: 8px; }
+  .fixed-prize { padding: 11px 12px; }
+  .fixed-prize b { font-size: 15px; }
+  .example { font-size: 12px; }
+  .fees { gap: 6px; }
+  .fee { min-height: 84px; padding: 9px 8px; }
+  .fee span { font-size: 10px; }
+  .fee b { font-size: 15px; }
+  .thresholds { gap: 8px; }
+  .threshold { min-height: 90px; padding: 10px; }
+  .threshold-label { font-size: 11px; }
+  .threshold-num { font-size: 29px; }
+  .combo-part + .combo-part, .combo-part + .settlement-details { margin-top: 18px; padding-top: 18px; }
+  .flow { gap: 7px; padding: 10px; }
+  .player { width: 30px; height: 30px; }
+  .feed { gap: 4px; font-size: 11px; }
+  .flow-rest { font-size: 10px; }
+  .cases li { font-size: 12px; }
+  .settlement-details summary, .example-details summary { gap: 8px; }
+  .settlement-title, .details-title { flex: 1; min-width: 0; font-size: 16px; }
+  .expand-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="sitebar"><div class="shell sitebar-inner"><div class="brand"><span class="brand-mark">麻</span><span>上海敲麻</span><span class="brand-caption">朋友局规则</span></div><span class="sitebar-note">规则速览</span></div></div>
+<header class="hero-wrap">
+  <div class="shell">
+    <div class="hero">
+      <div>
+        <p class="hero-kicker">上海 · 朋友局</p>
+        <h1>敲麻 <span>22门飞</span></h1>
+        <p class="hero-desc">无烟局，包三口</p>
+      </div>
+      <div class="hero-side">
+        <img class="hero-character" src="assets/rabbit.webp" alt="拿着发财牌的麻将兔子">
+        <div class="cap"><span class="cap-label">封顶</span><span class="cap-value">60 / 70</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="notice-panel" aria-label="规则提示"><div class="notice-copy"><p>本规则和标准有略微差异。朋友娱乐，做了一点微妙的减小处理，介意勿打！</p></div></section>
+  <div class="grid">
+    <div class="column">
+      <section class="panel" id="basic">
+        <div class="panel-head"><span class="mark" aria-hidden="true">听</span><h2>上听与胡</h2></div>
+        <div class="rule-row"><div class="rule-name">杠牌</div><div class="rule-text">听牌后不影响牌型和胡张，有杠必杠，漏杠不能胡。</div></div>
+        <div class="rule-row"><div class="rule-name">抢杠胡</div><div class="rule-text">3 份。1 / 2 朵花的垃圾胡不可以抢杠。</div></div>
+        <div class="rule-row"><div class="rule-name">炸和</div><div class="rule-text">（1 / 2 封顶）赔 3 家，即 <strong>35 一家</strong>。</div></div>
+        <div class="rule-row"><div class="rule-name">2 摸 3 冲</div><div class="rule-text">2 朵花垃圾胡不可以捡炮，可自摸。<br>1 朵花垃圾胡不可以胡。（第 1 次摸花杠开可胡）</div></div>
+        <div class="formula" aria-label="总数计算公式"><div class="formula-main">（花数 + 1）× 2<sup>（1 + N）</sup> + 门飞 = 总数</div><div class="formula-sub">N 是番数 <span>2<sup>1</sup> = 2</span><span>2<sup>2</sup> = 4</span><span>2<sup>3</sup> = 8</span> …</div></div>
+      </section>
+      <section class="panel" id="fan">
+        <div class="panel-head"><span class="mark" aria-hidden="true">番</span><h2>牌型混一清二<span class="hint">封顶 2 番，即一朵花做大 8 分</span></h2></div>
+        <div class="fan-row"><div class="fan-count">1 番</div><div>混一色、门清、杠开、大吊车、碰碰胡、天敲</div></div>
+        <div class="fan-row"><div class="fan-count">0 番</div><div>垃圾胡</div></div>
+        <div class="fan-row"><div class="fan-count">2 番</div><div>清一色</div></div>
+        <div class="fixed-prizes"><div class="fixed-prize"><span>大无花</span><b>固定 60 分</b></div><div class="fixed-prize"><span>小无花</span><b>固定 30 分</b></div></div>
+        <div class="example"><strong>牌型可叠加：</strong>门清 1 番 + 混一色 1 番，最后是 2 番。<br>无花果（大无花、小无花）不叠加牌型。</div>
+      </section>
+      <section class="panel" id="fees">
+        <div class="panel-head"><span class="mark" aria-hidden="true">台</span><h2>门飞与台费</h2></div>
+        <div class="fly"><div><h3>有牌型可门飞 <span class="mult">×1</span></h3><p>1 为 10 分，风向和花为 5 分，其它根据数字点数。<span class="door-note">（不*2，按*1算）</span></p><p class="exclude">不适用：垃圾胡、杠开、小无花。</p></div></div>
+        <div class="fees">
+          <div class="fee"><span>自摸钱总数<br>1–50 分</span><b>5 分台</b></div>
+          <div class="fee"><span>自摸钱总数<br>50–100 分</span><b>10 分台</b></div>
+          <div class="fee"><span>自摸钱总数<br>100 分以上</span><b>20 分台</b></div>
+        </div>
+        <div class="games"><h3>小游戏</h3><p>庄家第 1 轮打风向，后面三家打同 1 风向，庄家付 <span class="money">5 分</span>台费。</p><p>摸到 4 个一样的花牌，收其它三家每家 <span class="money">5 分</span>（比如：春夏秋冬，四个发财）。</p></div>
+      </section>
+    </div>
+      <section class="panel combined-panel" aria-label="包三口、例子与结算">
+        <section class="combo-part" id="package">
+          <div class="panel-head"><span class="mark" aria-hidden="true">包</span><h2>包三口规则</h2></div>
+          <div class="thresholds">
+            <div class="threshold"><span class="threshold-label">有牌型的口 · 门前凑满</span><span class="threshold-num">3<small>口成立</small></span></div>
+            <div class="threshold"><span class="threshold-label">无牌型口 · 大吊车需凑满</span><span class="threshold-num">4<small>口成立</small></span></div>
+          </div>
+          <p class="package-copy">还差最后 1 口成立包，需要提示；未提示，属于包的口不能进行吃、碰、杠。</p>
+          <div class="callout"><p><strong>敲牌后</strong>打出的口不计入包三口。口 = 杠、碰、吃。</p><p><strong>大吊车</strong>需要 4 口形成互包。</p><p>有牌型敲牌后再杠 1 口，也成立包三口（敲前已有 2 口）。</p></div>
+        </section>
+        <details class="combo-part example-details" id="example">
+          <summary><span class="mark" aria-hidden="true">例</span><span class="details-title">包三口怎么结算</span><span class="expand-label" data-closed="点击展开" data-open="点击收起"></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+          <div class="example-body">
+            <div class="flow" aria-label="A 喂 B，形成 AB 互包"><span class="player">A</span><span class="feed">喂</span><span class="player">B</span><span class="flow-rest">形成 AB 互包</span></div>
+            <h3 class="subhead">互包两家胡牌</h3>
+            <ul class="cases"><li><b>自摸：</b>A 自摸，B 付 5 家（反之同理）。</li><li><b>点炮：</b>A 点 B，A 付 2 家（反之同理）。</li><li><b>抢杠：</b>A 抢杠 B，B 付 5 家（反之同理）。</li></ul>
+            <h3 class="subhead">其它两家点炮</h3>
+            <ul class="cases"><li>C 敲后冲 A：C 付 <b>1 家</b>，B 陪付 <b>1 家</b>（反之同理）。</li><li>C 没敲冲 A：C 付 <b>2 家</b>（反之同理）。</li></ul>
+            <h3 class="subhead">未包家胡牌</h3><ul class="cases"><li>按照正常付，无翻倍。</li></ul>
+          </div>
+        </details>
+        <details class="settlement-details" id="settlement">
+          <summary><span class="mark" aria-hidden="true">账</span><span class="settlement-title">结算对照（AB互包情况假设）</span><span class="expand-label" data-closed="点击展开" data-open="点击收起"></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+          <div class="settlement-body">
+            <p class="table-intro">5=付5份 、1份=(全额+苍蝇)<br>CD 胡牌，按照正常情况。</p>
+            <div class="scroll-table" tabindex="0" aria-label="结算对照表，可左右滑动查看"><table>
+              <thead><tr><th>条件</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+              <tbody>
+                <tr><td>B 自摸</td><td>-5份</td><td>+5份</td><td>0</td><td>0</td></tr>
+                <tr><td>A 自摸</td><td>+5份</td><td>-5份</td><td>0</td><td>0</td></tr>
+                <tr><td>A 点 B</td><td>-2份</td><td>+2份</td><td>0</td><td>0</td></tr>
+                <tr><td>B 点 A</td><td>+2份</td><td>-2份</td><td>0</td><td>0</td></tr>
+                <tr><td>C 点 A（C 没敲）</td><td>+5份</td><td>0</td><td>-2份</td><td>0</td></tr>
+                <tr><td>C 点 A（C 敲了）</td><td>+2份</td><td>-1份</td><td>-1份</td><td>0</td></tr>
+                <tr><td>A 抢杠 B</td><td>+5份</td><td>-5份</td><td>0</td><td>0</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </details>
+      </section>
+  </div>
+  <footer>敲麻 22门飞 · 上海敲麻朋友局规则</footer>
+</main>
+</body>
+</html>
