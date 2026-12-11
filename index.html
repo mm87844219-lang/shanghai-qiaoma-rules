@@ -120,12 +120,13 @@ main { padding: 0 0 56px; }
 .cases b { color: var(--cloud-800); }
 .table-intro { margin: 0 0 13px; color: var(--muted); text-align: center; font-size: 12px; }
 .scroll-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; }
-table { width: 100%; min-width: 600px; table-layout: fixed; border-collapse: collapse; text-align: center; font-size: 12px; }
+table { width: 100%; min-width: 462px; table-layout: fixed; border-collapse: collapse; text-align: center; font-size: 12px; }
+thead th:not(:first-child), tbody td:not(:first-child) { width: 18%; min-width: 78px; }
 th, td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 7px; }
 tr:last-child td { border-bottom: 0; }
 th:last-child, td:last-child { border-right: 0; }
 thead th { color: var(--cloud-950); background: #f1f6ff; font-size: 13px; }
-thead th:first-child, tbody td:first-child { color: var(--cloud-800); font-weight: 800; text-align: left; padding-left: 10px; overflow-wrap: anywhere; }
+thead th:first-child, tbody td:first-child { width: 28%; min-width: 129px; color: var(--cloud-800); font-weight: 800; text-align: left; padding-left: 10px; overflow-wrap: anywhere; }
 thead th:nth-child(2), thead th:nth-child(3) { color: var(--cloud-800); }
 .settlement-details summary, .example-details summary { display: flex; align-items: center; gap: 13px; cursor: pointer; list-style: none; }
 .settlement-details summary::-webkit-details-marker, .example-details summary::-webkit-details-marker { display: none; }
@@ -235,7 +236,7 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
       <section class="panel" id="basic">
         <div class="panel-head"><span class="mark" aria-hidden="true">听</span><h2>上听与胡</h2></div>
         <div class="rule-row"><div class="rule-name">杠牌</div><div class="rule-text">听牌后不影响牌型和胡张，有杠必杠，漏杠不能胡。</div></div>
-        <div class="rule-row"><div class="rule-name">抢杠胡</div><div class="rule-text">3 份。1 / 2 朵花的垃圾胡不可以抢杠。</div></div>
+        <div class="rule-row"><div class="rule-name">抢杠胡</div><div class="rule-text">3 份。1 和 2 朵花的垃圾胡不可以抢杠。</div></div>
         <div class="rule-row"><div class="rule-name">炸和</div><div class="rule-text">（1 / 2 封顶）赔 3 家，即 <strong>35 一家</strong>。</div></div>
         <div class="rule-row"><div class="rule-name">2 摸 3 冲</div><div class="rule-text">2 朵花垃圾胡不可以捡炮，可自摸。<br>1 朵花垃圾胡不可以胡。（第 1 次摸花杠开可胡）</div></div>
         <div class="formula" aria-label="总数计算公式"><div class="formula-main">（花数 + 1）× 2<sup>（1 + N）</sup> + 门飞 = 总数</div><div class="formula-sub">N 是番数 <span>2<sup>1</sup> = 2</span><span>2<sup>2</sup> = 4</span><span>2<sup>3</sup> = 8</span> …</div></div>
@@ -252,9 +253,9 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
         <div class="panel-head"><span class="mark" aria-hidden="true">台</span><h2>门飞与台费</h2></div>
         <div class="fly"><div><h3>有牌型可门飞 <span class="mult">×1</span></h3><p>1 为 10 分，风向和花为 5 分，其它根据数字点数。<span class="door-note">（不*2，按*1算）</span></p><p class="exclude">不适用：垃圾胡、杠开、小无花。</p></div></div>
         <div class="fees">
-          <div class="fee"><span>自摸钱总数<br>1–50 分</span><b>5 分台</b></div>
-          <div class="fee"><span>自摸钱总数<br>50–100 分</span><b>10 分台</b></div>
-          <div class="fee"><span>自摸钱总数<br>100 分以上</span><b>20 分台</b></div>
+          <div class="fee"><span>自摸总数<br>1–50 分</span><b>5 分台</b></div>
+          <div class="fee"><span>自摸总数<br>50–100 分</span><b>10 分台</b></div>
+          <div class="fee"><span>自摸总数<br>100 分以上</span><b>20 分台</b></div>
         </div>
         <div class="games"><h3>小游戏</h3><p>庄家第 1 轮打风向，后面三家打同 1 风向，庄家付 <span class="money">5 分</span>台费。</p><p>摸到 4 个一样的花牌，收其它三家每家 <span class="money">5 分</span>（比如：春夏秋冬，四个发财）。</p></div>
       </section>
@@ -275,7 +276,7 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
             <div class="flow" aria-label="A 喂 B，形成 AB 互包"><span class="player">A</span><span class="feed">喂</span><span class="player">B</span><span class="flow-rest">形成 AB 互包</span></div>
             <h3 class="subhead">互包两家胡牌</h3>
             <ul class="cases"><li><b>自摸：</b>A 自摸，B 付 5 家（反之同理）。</li><li><b>点炮：</b>A 点 B，A 付 2 家（反之同理）。</li><li><b>抢杠：</b>A 抢杠 B，B 付 5 家（反之同理）。</li></ul>
-            <h3 class="subhead">其它两家点炮</h3>
+            <h3 class="subhead">其它两家点炮互包家</h3>
             <ul class="cases"><li>C 敲后冲 A：C 付 <b>1 家</b>，B 陪付 <b>1 家</b>（反之同理）。</li><li>C 没敲冲 A：C 付 <b>2 家</b>（反之同理）。</li></ul>
             <h3 class="subhead">未包家胡牌</h3><ul class="cases"><li>按照正常付，无翻倍。</li></ul>
           </div>
@@ -291,7 +292,7 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
                 <tr><td>A 自摸</td><td>+5份</td><td>-5份</td><td>0</td><td>0</td></tr>
                 <tr><td>A 点 B</td><td>-2份</td><td>+2份</td><td>0</td><td>0</td></tr>
                 <tr><td>B 点 A</td><td>+2份</td><td>-2份</td><td>0</td><td>0</td></tr>
-                <tr><td>C 点 A（C 没敲）</td><td>+5份</td><td>0</td><td>-2份</td><td>0</td></tr>
+                <tr><td>C 点 A（C 没敲）</td><td>+2份</td><td>0</td><td>-2份</td><td>0</td></tr>
                 <tr><td>C 点 A（C 敲了）</td><td>+2份</td><td>-1份</td><td>-1份</td><td>0</td></tr>
                 <tr><td>A 抢杠 B</td><td>+5份</td><td>-5份</td><td>0</td><td>0</td></tr>
               </tbody>
